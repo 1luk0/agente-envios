@@ -1,0 +1,26 @@
+[project]
+name = "agente-envios"
+version = "0.1.0"
+description = "Prueba tecnica de practica - agente de soporte Trocha"
+requires-python = ">=3.12,<3.15"  # onnxruntime (fastembed) aún no soporta 3.15
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "fastembed>=0.7",
+    "numpy>=2.0",
+    # Anade aqui el SDK o framework que elijas, p.ej.:
+    #   "anthropic>=0.40"
+    #   "openai>=1.50"
+    #   "langchain-core>=0.3"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
